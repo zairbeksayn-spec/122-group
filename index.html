@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Головоломка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Пятнашки</h1>
+<p>Расставь числа по порядку!</p>
+
+<div id="puzzle"></div>
+
+<button onclick="shuffle()">Перемешать</button>
+
+<script>
+let puzzle = document.getElementById("puzzle");
+let tiles = [...Array(9).keys()];
+
+function draw() {
+    puzzle.innerHTML = "";
+    tiles.forEach((num, index) => {
+        let tile = document.createElement("div");
+        tile.className = "tile";
+        tile.textContent = num === 0 ? "" : num;
+        tile.onclick = () => move(index);
+        puzzle.appendChild(tile);
+    });
+}
+
+function move(index) {
+    let empty = tiles.indexOf(0);
+
+    let validMoves = [
+        empty - 1, empty + 1,
+        empty - 3, empty + 3
+    ];
+
+    if (validMoves.includes(index)) {
+        [tiles[index], tiles[empty]] = [tiles[empty], tiles[index]];
+        draw();
+    }
+}
+
+function shuffle() {
+    tiles.sort(() => Math.random() - 0.5);
+    draw();
+}
+
+draw();
+</script>
+
+</body>
+</html>
